@@ -50,6 +50,7 @@ body.setup #setup{display:block}body.setup header,body.setup #panels,body.setup 
 #histL .hi{background:rgba(255,255,255,.1);border-radius:12px;padding:10px 12px;margin-bottom:8px;font-size:14px;line-height:1.45}
 #histL .hi b{font-size:15px}#histL .hi a{display:inline-block;margin-top:6px;color:#0E4A38;background:#fff;border-radius:8px;padding:5px 10px;font-weight:800;text-decoration:none;font-size:13px}
 #histL .rsm{margin-top:6px;border:0;border-radius:8px;background:#FFD36E;color:#0E4A38;font-weight:800;font-size:13px;padding:6px 10px;font-family:inherit}
+#histL .hdel{margin-top:6px;border:1px solid rgba(255,255,255,.45);border-radius:8px;background:transparent;color:#fff;font-weight:700;font-size:13px;padding:5px 10px;font-family:inherit}#histL .hdel.warn{background:#B3261E;border-color:#B3261E}
 #histL .none{opacity:.7;font-size:14px}
 #rosL{display:flex;flex-wrap:wrap;gap:6px}.chip{border:1px solid rgba(255,255,255,.5);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;padding:6px 10px;font-size:14px;font-weight:700;font-family:inherit}
 .chip.on{background:#fff;color:#0E4A38}.chip i{font-style:normal;display:inline-block;min-width:18px;height:18px;line-height:18px;border-radius:9px;background:#0E4A38;color:#fff;font-size:12px;margin-right:6px}
@@ -332,7 +333,9 @@ function renderCont(){const on=G.started&&VIEW==="setup";$("cont").classList.tog
 function renderHist(){const L=$("histL");L.innerHTML="";const H=G.hist||[];$("histB").textContent="🕘 Geçmiş oyunlar ("+H.length+") "+($("histL").classList.contains("off")?"▾":"▴");if(!H.length){const p=document.createElement("div");p.className="none";p.textContent="Henüz kaydedilmiş oyun yok.";L.append(p);return}
   H.forEach(e=>{const d=document.createElement("div");d.className="hi";const b=document.createElement("b");b.textContent=new Date(e.d).toLocaleDateString("tr-TR")+" · 🏆 "+e.champ+(e.fin?(e.early?" (erken bitirildi, "+e.el+"/"+(e.tot||22)+" el)":(e.short?" (kısa oyun, "+(e.tot)+" el)":"")):" (yarım, "+e.el+"/"+(e.tot||22)+" el)");
     d.append(b,document.createElement("br"),e.sc.join(" · "),document.createElement("br"));const a=document.createElement("a");a.target="_blank";a.rel="noopener";a.href="https://wa.me/?text="+encodeURIComponent(e.txt);a.textContent="WhatsApp'tan gönder";d.append(a);
-    if(e.snap){const r=document.createElement("button");r.className="rsm";r.textContent="▶ Devam et";r.addEventListener("click",()=>resume(e));d.append(" ",r)}L.append(d)})}
+    if(e.snap){const r=document.createElement("button");r.className="rsm";r.textContent="▶ Devam et";r.addEventListener("click",()=>resume(e));d.append(" ",r)}
+    const del=document.createElement("button");del.className="hdel";del.textContent="🗑 Sil";del.addEventListener("click",()=>{if(!del.classList.contains("warn")){del.classList.add("warn");del.textContent="Emin misin? Tekrar bas";setTimeout(()=>{del.classList.remove("warn");del.textContent="🗑 Sil"},3000);return}
+      G.hist=(G.hist||[]).filter(x=>x!==e);renderHist();change()});d.append(" ",del);L.append(d)})}
 function resume(e){archive();const hist=(G.hist||[]).filter(x=>x!==e),roster=G.roster||[],pre1=G.pre1;
   G=norm(JSON.parse(JSON.stringify(e.snap)));G.hist=hist;G.roster=roster;G.pre1=pre1;G.started=true;UL.clear();EX=null;buildSetup();renderHist();fill();change();window.scrollTo(0,0)}
 function tableCanvas(){const n=N(),PL=P(),[t]=totals();const done=HANDS.map((x,h)=>h).filter(h=>G.dt&&G.dt[h]&&inGame(h)).sort((a,b)=>G.dt[a]-G.dt[b]);
@@ -464,8 +467,8 @@ $("imgB").addEventListener("click",shareImage);$("endI").addEventListener("click
 $("cpy").addEventListener("click",async()=>{const tx=$("sumT").textContent;let ok=false;try{await navigator.clipboard.writeText(tx);ok=true}catch(e){}
   if(!ok){const r=document.createRange();r.selectNodeContents($("sumT"));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);try{ok=document.execCommand("copy")}catch(e){}}
   $("cpy").textContent=ok?"Kopyalandı":"Metni seçtim, Kopyala'ya basın";setTimeout(()=>$("cpy").textContent="Metni kopyala",2500)});
-let rosEdit=false;const PRE=["Meltem","Fuat","Şebnem","Nurten","M. Ali","Özcan","Hatice","Abdi","Salih","Kadir","Ayşe","Tuğba","Aysun","Bahar"];
-function presetRos(){if(G.pre1===2)return;const old=(G.roster||[]).filter(x=>!PRE.some(y=>y.toLocaleLowerCase("tr")===x.toLocaleLowerCase("tr")));const del=G.pre1===true?PRE.slice(0,10).filter(x=>!(G.roster||[]).includes(x)):[];G.roster=PRE.filter(x=>!del.includes(x)).concat(old);G.pre1=2}const isDef=(v,i)=>!v||v==="Oyuncu "+(i+1);
+let rosEdit=false;const PRE=["Meltem","Fuat","Şebnem","Nurten","M. Ali","Özcan","Hatice","Abdi","Salih","Kadir","Ayşe","Tuğba","Aysun","Bahar","Rüyam","Hülya","Mustafa"];
+function presetRos(){if(G.pre1===4)return;if(G.pre1===2||G.pre1===3){G.roster=G.roster||[];(G.pre1===2?["Rüyam","Hülya","Mustafa"]:["Mustafa"]).forEach(n=>{if(!G.roster.includes(n))G.roster.push(n)});G.pre1=4;return}const old=(G.roster||[]).filter(x=>!PRE.some(y=>y.toLocaleLowerCase("tr")===x.toLocaleLowerCase("tr")));const del=G.pre1===true?PRE.slice(0,10).filter(x=>!(G.roster||[]).includes(x)):[];G.roster=PRE.filter(x=>!del.includes(x)).concat(old);G.pre1=4}const isDef=(v,i)=>!v||v==="Oyuncu "+(i+1);
 function addRos(n){n=(n||"").trim();if(!n||/^Oyuncu \d$/.test(n))return;G.roster=G.roster||[];if(!G.roster.some(x=>x.toLocaleLowerCase("tr")===n.toLocaleLowerCase("tr")))G.roster.push(n)}
 let pkI=0;function openPick(i){pkI=i;presetRos();$("pkT").textContent=(i+1)+". oyuncu";const L=$("pkL");L.innerHTML="";
   (G.roster||[]).forEach(n=>{const b=document.createElement("button");b.textContent=n;const at=G.names.slice(0,N()).indexOf(n);if(at>=0&&at!==i)b.className="in";
