@@ -435,7 +435,7 @@ let armed=null;
 $("reset").addEventListener("click",()=>{const b=$("reset");
   if(!armed){b.textContent="Emin misin?";b.classList.add("warn");armed=setTimeout(()=>{armed=null;b.textContent="Yeni oyun";b.classList.remove("warn")},3000);return}
   clearTimeout(armed);armed=null;b.textContent="Yeni oyun";b.classList.remove("warn");
-  archive();const hist=G.hist||[],roster=G.roster||[],pre1=G.pre1;const names=G.names.slice(),mode=G.mode,n=G.n,team=G.team,pair=G.pair,sel=G.sel;G=blank();G.sel=sel;G.hist=hist;G.roster=roster;G.pre1=pre1;G.names=names;G.mode=mode;G.n=n;G.team=team;G.pair=pair;G.started=false;buildSetup();renderHist();fill();change();window.scrollTo({top:0,behavior:"smooth"})});
+  archive();const hist=G.hist||[],roster=G.roster||[],pre1=G.pre1;const names=G.names.slice(),mode=G.mode,n=G.n,team=G.team,pair=G.pair;G=blank();G.sel=null;G.hist=hist;G.roster=roster;G.pre1=pre1;G.names=names;G.mode=mode;G.n=n;G.team=team;G.pair=pair;G.started=false;buildSetup();renderHist();fill();change();window.scrollTo({top:0,behavior:"smooth"})});
 
 function curHand(){return G.s.findIndex((r,h)=>part(h))}
 function openX(i){who=i;const c=curHand();$("ovT").textContent=(G.names[i]||("Oyuncu "+(i+1)))+" · Ceza / Ödül";
