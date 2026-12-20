@@ -225,6 +225,7 @@ function alarm(kind){const a=document.getElementById("snd"),r=document.getElemen
   const b=document.getElementById("warn");if(b){b.textContent="⚠️ "+(kind==="sira"?"Dikkat, sıra değiştiriliyor":"Dikkat, hesaplama değiştiriliyor");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4000)}}let who=0,G=blank(),docRef=null,saving=false,pending=false,timer=null;
 try{const l=JSON.parse(localStorage.getItem(LS)||"null");if(l&&l.s&&l.s.length===HANDS.length)G=norm(l)}catch(e){}
 if(!G.started)G.sel=null;
+let STALE=!!(G.t&&Date.now()-G.t>3*3600e3);if(STALE&&!G.started){G.names=G.names.map((v,i)=>"Oyuncu "+(i+1));STALE=false}
 const N=()=>G.n||4;const P=()=>[...Array(N()).keys()];const isTeam=()=>!!G.team&&N()===4;
 const $=id=>document.getElementById(id);
 const num=v=>{const n=parseInt(String(v).replace(/[^\d-]/g,""),10);return isNaN(n)?0:n};
@@ -354,7 +355,7 @@ async function histImage(e,d){const keep=G;let c;try{G=norm(JSON.parse(JSON.stri
   try{const blob=await new Promise(r=>c.toBlob(r,"image/png"));const f=new File([blob],"Amerikano.png",{type:"image/png"});if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Amerikano"});return}}catch(x){if(x&&x.name==="AbortError")return}
   let w=d.querySelector(".himg");if(!w){w=document.createElement("div");w.className="himg";w.innerHTML='<p style="margin:8px 0 4px;font-size:12px;opacity:.8">Kaydetmek ya da göndermek için resmin üzerine basılı tutun.</p><img style="width:100%;border-radius:10px">';d.append(w)}
   w.querySelector("img").src=c.toDataURL("image/png")}
-function resume(e){archive();const hist=(G.hist||[]).filter(x=>x!==e),roster=G.roster||[],pre1=G.pre1;
+function resume(e){STALE=false;archive();const hist=(G.hist||[]).filter(x=>x!==e),roster=G.roster||[],pre1=G.pre1;
   G=norm(JSON.parse(JSON.stringify(e.snap)));G.hist=hist;G.roster=roster;G.pre1=pre1;G.started=true;UL.clear();EX=null;buildSetup();renderHist();fill();change();window.scrollTo(0,0)}
 function tableCanvas(){const n=N(),PL=P(),[t]=totals();const done=HANDS.map((x,h)=>h).filter(h=>G.dt&&G.dt[h]&&inGame(h)).sort((a,b)=>G.dt[a]-G.dt[b]);
   const W=1080,nameW=430,colW=(W-60-nameW)/n,rowH=58,top=250,H=top+rowH*(done.length+1)+150;const c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
@@ -523,10 +524,10 @@ $("endB").addEventListener("click",()=>{const b=$("endB");if(!played()){b.textCo
   G.ended=true;UL.clear();EX=null;fill();arrange();change();celebrate();window.scrollTo(0,0)});
 $("contN").addEventListener("click",()=>{const b=$("contN"),W="Emin misin? Yarım oyun geçmişe kaydedilir";if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent=W;setTimeout(()=>{b.classList.remove("warn");b.textContent="＋ Yeni oyun başlat"},3500);return}
   b.classList.remove("warn");b.textContent="＋ Yeni oyun başlat";$("start").textContent=W;$("start").click()});
-$("contB").addEventListener("click",()=>{VIEW=null;$("start").textContent="Oyuna başla";calc();window.scrollTo(0,0)});
+$("contB").addEventListener("click",()=>{STALE=false;VIEW=null;$("start").textContent="Oyuna başla";calc();window.scrollTo(0,0)});
 $("start").addEventListener("click",()=>{if(!(G.started&&VIEW==="setup")&&G.names.slice(0,N()).some((v,i)=>isDef(v,i))){const b=$("start");b.textContent="Önce oyuncuları seçin";document.querySelectorAll("#nmList input").forEach((x,i)=>{if(i<N()&&isDef(G.names[i],i))x.style.borderColor="#FFD36E"});setTimeout(()=>{b.textContent="Oyuna başla";document.querySelectorAll("#nmList input").forEach(x=>x.style.borderColor="")},2500);return}
   if(G.sel&&!G.sel.length&&!(G.started&&VIEW==="setup")){const b=$("start");b.textContent="Önce oynanacak elleri seçin";setTimeout(()=>b.textContent="Oyuna başla",2500);return}if(G.started&&VIEW==="setup"){const b=$("start");if(b.textContent!=="Emin misin? Yarım oyun geçmişe kaydedilir"){b.textContent="Emin misin? Yarım oyun geçmişe kaydedilir";setTimeout(()=>{if(VIEW==="setup")b.textContent="Yeni oyuna başla"},3500);return}
-    archive();const keep={hist:G.hist,roster:G.roster,pre1:G.pre1,names:G.names.slice(),mode:G.mode,n:G.n,team:G.team,pair:G.pair,sel:null};G=blank();Object.assign(G,keep);G.started=false;UL.clear();EX=null;VIEW=null;b.textContent="Oyuna başla";buildSetup();renderHist();fill();change();window.scrollTo(0,0);return}
+    archive();const keep={hist:G.hist,roster:G.roster,pre1:G.pre1,names:STALE?G.names.map((v,i)=>"Oyuncu "+(i+1)):G.names.slice(),mode:G.mode,n:G.n,team:G.team,pair:G.pair,sel:null};G=blank();Object.assign(G,keep);G.started=false;UL.clear();EX=null;VIEW=null;b.textContent="Oyuna başla";buildSetup();renderHist();fill();change();window.scrollTo(0,0);return}
   VIEW=null;$("start").textContent="Oyuna başla";G.names.slice(0,N()).forEach(addRos);document.activeElement&&document.activeElement.blur&&document.activeElement.blur();G.started=true;calc();change();window.scrollTo(0,0)});
 if(G.started===undefined)G.started=G.s.some(r=>r.some(v=>v!==""))||G.x.some(a=>a.length);
 $("intro").addEventListener("click",()=>$("intro").classList.add("skip"));setTimeout(()=>{const i=$("intro");if(i)i.remove()},6400);
