@@ -165,6 +165,67 @@ body.n5 .lbl>*::before{width:7px;height:7px;margin-right:3px}.lbl>:nth-child(2):
 .chip .av{display:inline-flex;vertical-align:middle;margin-right:5px}.chip .av .avs,.chip .av .ave{vertical-align:middle}
 .chip .x{margin-left:6px;color:#ffb4ab;font-weight:800;padding:0 2px}
 .ave{display:inline-block}
+@media (min-width:700px) and (min-height:600px){
+header{padding-left:max(16px,calc((100% - 760px)/2));padding-right:max(16px,calc((100% - 760px)/2))}
+main{padding-left:max(14px,calc((100% - 760px)/2));padding-right:max(14px,calc((100% - 760px)/2))}
+#setup{padding-left:max(20px,calc((100% - 720px)/2));padding-right:max(20px,calc((100% - 720px)/2))}
+h1{font-size:21px}h1 span{font-size:15px}
+.btn{font-size:15px !important;padding:9px 12px;border-radius:12px}
+.tot{gap:8px}
+.p{padding:8px 4px 10px;border-radius:14px}
+.p input{font-size:19px}
+.p .n{font-size:32px}
+.p .r,.p .x{font-size:13px}
+.p .t{height:21px}.p .t i{font-size:13px;padding:2px 9px}
+.p .av{height:74px}
+body:not(.noav) .p .t{top:60px}
+body:not(.noav) .p .t i{font-size:12px;padding:2px 7px}
+.mode{font-size:14px}.mode button{font-size:14px;padding:5px 13px}
+.tm div{font-size:15px}.tm b{font-size:28px}
+.h{padding:12px 14px 14px;border-radius:16px;margin-bottom:10px}
+.hd b{font-size:17px}
+.h.col:not(.done):not(.bl){padding:17px 16px}
+.h.col:not(.done):not(.bl) .hd b{font-size:20px}
+.h.col:not(.done):not(.bl) .pt{font-size:16px}
+.h.col.done{padding:8px 16px}
+.h.col.done .hd b{font-size:15px}.h.col.done .pt{font-size:13px}.h.col.done .bs{font-size:13.5px}
+.pt{font-size:14px}
+.bs{font-size:14.5px}
+.rs{font-size:14.5px}.rs button{font-size:15px;padding:9px 10px}
+.lbl{font-size:13.5px}
+.c button{width:36px;font-size:18px}
+.c input{font-size:21px;padding:12px 2px}
+body.focus .h.sel .c input{font-size:24px;padding:15px 2px}
+body.focus .h.sel{padding:16px 16px 18px}
+body.focus .h.sel .hd b{font-size:21px}
+body.focus .h.sel .pt{font-size:17px}
+body.focus .h.sel .rs{font-size:16px}
+body.focus .h.sel .rs button{font-size:16px;padding:11px 12px}
+body.focus .h.sel .lbl{font-size:15px}
+.fin{font-size:18px;padding:15px 0}
+.ask p{font-size:18px}
+.zh{font-size:16px}
+#sumT{font-size:16px}
+#setup h1{font-size:24px}
+#setup .q{font-size:17px;margin:16px 0 8px}
+#setup .ql{width:52px;font-size:16px}
+#setup .nb button{font-size:17px !important;padding:10px 0}
+#setup .mode button{font-size:17px}
+.chip{font-size:16px;padding:8px 14px}
+#nmList{gap:10px}
+#nmList input{font-size:18px}
+.slot input{padding:14px 12px !important}
+.avb{width:58px;height:58px}
+.hb{font-size:17px;padding:13px 0}
+#upd{font-size:17px}#upd button{font-size:17px}
+#histL .hi{font-size:16px}#histL .hi b{font-size:17px}
+#histL .hi a,#histL .rsm,#histL .hdel,#histL .himb{font-size:15px;padding:7px 12px}
+#avp{align-items:center;justify-content:center}
+.avsheet{max-width:600px;border-radius:20px;padding:20px 20px 22px}
+.avi{height:50px}
+.avc small{font-size:11px}
+#warn{left:50%;right:auto;width:min(560px,calc(100% - 32px));transform:translate(-50%,-50%)}
+}
 </style>
 </head>
 <body>
@@ -274,7 +335,8 @@ function phImg(n){const ph=phOf(n);if(!ph)return null;if(!PHIMG[n]||PHIMG[n].src
 function avTxt(id){if(!id)return"";if(id==="JK")return"🃏";const it=AVL.find(a=>a[0]===id);if(!it)return"";return it[2]||(/^[KQJA]/.test(id)?id:"")}
 const nmA=k=>{const t=avTxt(AV[G.names[k]]);return(t?t+" ":"")+nm(k)};
 function paintAv(){const on=G.names.slice(0,N()).some(n=>AV[n]||phOf(n));document.body.classList.toggle("noav",!on);
-  document.querySelectorAll("#tot .p").forEach((d,i)=>{const a=d.querySelector(".av");if(a){const nmx=G.names[i],id=AV[nmx];a.innerHTML=pAv(nmx,phOf(nmx)?52:(id&&id.length<=3?37:48))}})}
+  document.querySelectorAll("#tot .p").forEach((d,i)=>{const a=d.querySelector(".av");if(a){const nmx=G.names[i],id=AV[nmx];const k=matchMedia("(min-width:700px) and (min-height:600px)").matches?1.35:1;a.innerHTML=pAv(nmx,Math.round(k*(phOf(nmx)?52:(id&&id.length<=3?37:48))))}})}
+let avRz=null;addEventListener("resize",()=>{clearTimeout(avRz);avRz=setTimeout(()=>{try{paintAv()}catch(e){}},150)});
 let avFor=null;
 function openAv(n){avFor=n;$("avN").textContent=n;$("avCur").innerHTML=pAv(n,30);$("phDel").classList.toggle("off",!phOf(n));
   const mk=(g,list)=>{g.innerHTML="";list.forEach(([id,lab])=>{const b=document.createElement("button");b.className="avc"+(AV[n]===id?" on":"");b.innerHTML='<span class="avi">'+avHTML(id,id.length<=3?26:30)+'</span>'+(id.length>3?'<small>'+lab+'</small>':'');b.setAttribute("aria-label",lab+(id.length<=3?" "+id.slice(1):""));
@@ -619,7 +681,7 @@ $("start").addEventListener("click",()=>{if(!(G.started&&VIEW==="setup")&&G.name
 if(G.started===undefined)G.started=G.s.some(r=>r.some(v=>v!==""))||G.x.some(a=>a.length);
 $("intro").addEventListener("click",()=>$("intro").classList.add("skip"));setTimeout(()=>{const i=$("intro");if(i)i.remove()},6400);
 {const inP=G.started&&(played()||G.s.some(r=>r.some(v=>v!=="")));if(inP&&!isFin()&&G.t&&Date.now()-G.t<3*3600e3){const i=$("intro");if(i)i.remove()}else if(inP)VIEW="setup";}
-const VER="202612201645";
+const VER="202612201951";
 (function(){try{if(!/github\.io$/.test(location.hostname))return;if(location.search)try{history.replaceState(null,"",location.pathname)}catch(e){}
   let shown=false;const RX=new RegExp('const VER'+'="([^"]+)"');
   async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?k="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(RX);if(m&&m[1]!==VER){shown=true;$("upd").classList.add("on")}}catch(e){}}
