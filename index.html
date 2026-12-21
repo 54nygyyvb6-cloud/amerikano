@@ -353,7 +353,7 @@ body.focus .h.sel .lbl{font-size:15px}
 <h3>SANVAR</h3><ul>
 <li>Eli söyleyen, söylerken <b>Sanvar</b> diyebilir. Her oyuncu oyun boyunca <b>bir kez</b> sanvar diyebilir.</li>
 <li>Sanvar diyen eli <b>bitirirse</b> ödül puanının <b>iki katını</b> kazanır; diğer oyuncuların elinde kalan <b>iki kat</b> sayılır.</li>
-<li>Sanvar diyen <b>açar</b> ama bitiremezse ceza yemez.</li>
+<li>Sanvar diyen <b>açar</b> ama bitiremezse <b>normal puanlama</b> geçerlidir: ödül de ceza da yoktur, herkes elinde kalanı <b>tek kat</b> yazar. El <b>jokerle</b> bittiyse herkesin elinde kalan <b>2 kat</b> sayılır.</li>
 <li>Sanvar diyen <b>açamazsa</b> elin cezasını <b>2 kat</b> yer ve elinde kalan <b>iki kat</b> sayılır.</li>
 <li><b>Cazip ve Bitiş'te sanvar olmaz</b>: Cazip zaten kartlara bakmadan söylenir, Bitiş de son el olduğu için bakmadan söylenmiş sayılır.</li>
 <li>Uygulamada o elin içindeki "🔥 Sanvar" tuşuna <b>üç kez</b> basılarak işaretlenir (trompet çalar, "Sanvar eli!" denir); <b>işaretlenen Sanvar geri alınamaz</b>; ödülü ve cezayı uygulama kendisi iki katına çıkarır. Sanvar'ını kullanan oyuncu için tuş o oyun boyunca kapanır.</li></ul>
@@ -409,7 +409,7 @@ body.focus .h.sel .lbl{font-size:15px}
   <button id="advB" class="advwide" hidden>🃏 Hangi eli söylesem?</button>
   <button id="rulesG" class="rlink">📖 Kurallar</button>
 </header>
-<div id="panels"><div id="endP" class="endp off"><div class="et">🏆 Oyun bitti</div><div id="endC" class="ec"></div><div id="endS" class="es"></div><button class="big" id="endI" style="display:none">📷 Tabloyu resim olarak paylaş</button><div class="row2"><button class="big" id="endW" style="background:#1f8f4e;border:2px solid #fff"><svg class="wab" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="8" cy="11" r="1.4" class="d"/><circle cx="12" cy="11" r="1.4" class="d"/><circle cx="16" cy="11" r="1.4" class="d"/></svg>WhatsApp'tan gönder</button><button class="big" id="endN" style="background:#fff;color:#0E4A38;border:2px solid #0E4A38">Yeni oyun</button></div></div><div id="ov2" class="ovx"><div class="sh" role="dialog" aria-modal="true">
+<div id="panels"><div id="endP" class="endp off"><div class="et">🏆 Oyun bitti</div><div id="endC" class="ec"></div><canvas id="endK" width="860" height="432" role="img" aria-label="Kürsü" style="display:none;width:100%;margin:0 0 12px"></canvas><div id="endS" class="es"></div><button class="big" id="endI" style="display:none">📷 Tabloyu resim olarak paylaş</button><div class="row2"><button class="big" id="endW" style="background:#1f8f4e;border:2px solid #fff"><svg class="wab" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="8" cy="11" r="1.4" class="d"/><circle cx="12" cy="11" r="1.4" class="d"/><circle cx="16" cy="11" r="1.4" class="d"/></svg>WhatsApp'tan gönder</button><button class="big" id="endN" style="background:#fff;color:#0E4A38;border:2px solid #0E4A38">Yeni oyun</button></div></div><div id="ov2" class="ovx"><div class="sh" role="dialog" aria-modal="true">
 <h2>WhatsApp'ta paylaş</h2><p>Bu sayfada telefonun paylaşma ekranı açılamadı. Resmi basılı tutup kaydedin ya da gönderin; yazıyı alttaki tuşla WhatsApp'a yollayın.</p>
 <a class="big c2 wa" id="waL" target="_blank" rel="noopener"><svg class="wab" viewBox="0 0 24 24"><path d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z" fill="currentColor"/><circle cx="8" cy="11" r="1.4" class="d"/><circle cx="12" cy="11" r="1.4" class="d"/><circle cx="16" cy="11" r="1.4" class="d"/></svg>WhatsApp'tan gönder</a>
 <button class="cls" id="imgB" style="display:none">📷 Tabloyu resim olarak paylaş</button>
@@ -453,7 +453,7 @@ function alarm(kind){const a=document.getElementById("snd"),r=document.getElemen
   let said=false;const say1=()=>{if(said)return;said=true;say()};
   try{a.volume=1;a.currentTime=0;a.onended=say1;a.play().then(()=>setTimeout(say1,2300)).catch(()=>setTimeout(say1,300))}catch(e){setTimeout(say1,300)}
   try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
-  const b=document.getElementById("warn");if(b){b.textContent="⚠️ "+(kind==="sira"?"Dikkat, sıra değiştiriliyor":"Dikkat, hesaplama değiştiriliyor");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4000)}}let who=0,G=blank(),docRef=null,saving=false,pending=false,timer=null;
+  const b=document.getElementById("warn");if(b){b.textContent="⚠️ "+(kind==="sira"?"Dikkat, sıra değiştiriliyor":"Dikkat, hesaplama değiştiriliyor");b.classList.add("on");clearTimeout(b._t);b._t=setTimeout(()=>b.classList.remove("on"),4000)}}let who=0,G=blank(),docRef=null,saving=false,pending=false,dirty=false,timer=null;
 try{const l=JSON.parse(localStorage.getItem(LS)||"null");if(l&&l.s&&l.s.length===HANDS.length)G=norm(l)}catch(e){}
 if(!G.started){G.sel=null;if(G.ph)delete G.ph}
 let STALE=!!(G.t&&Date.now()-G.t>3*3600e3);if(STALE&&!G.started){G.names=G.names.map((v,i)=>"Oyuncu "+(i+1));STALE=false}
@@ -585,7 +585,8 @@ function arrange(){if(!G.dt)G.dt=HANDS.map(()=>null);
   done.sort((a,b)=>G.dt[a]-G.dt[b]);
   let sep=$("sep");if(!sep){sep=document.createElement("div");sep.id="sep";sep.className="sep"}
   sep.textContent="Oynanan eller ("+done.length+")";sep.style.display=done.length?"":"none";
-  open.forEach(h=>L.append($("h"+h)));L.append(sep);done.forEach(h=>L.append($("h"+h)));labels();calc()}
+  /* Sıra değişmediyse kartlara dokunma: söküp takmak o andaki dokunuşu ya da yazılan rakamı kaybettiriyordu */
+  const want=[...open.map(h=>$("h"+h)),sep,...done.map(h=>$("h"+h))];if(want.length!==L.children.length||want.some((e,i)=>L.children[i]!==e))want.forEach(e=>L.append(e));labels();calc()}
 const zeros=h=>P().filter(k=>G.s[h][k]!==""&&num(G.s[h][k])===0).length;const okZero=h=>zeros(h)===1;
 const lastLocked=h=>h===HANDS.length-1&&inGame(h)&&!G.dt[h]&&HANDS.slice(0,-1).some((x,i)=>inGame(i)&&!G.dt[i]);
 function fx(k,r){const d=document.querySelectorAll(".p")[k];if(!d)return;d.classList.remove("fxok","fxno");void d.offsetWidth;d.classList.add(r==="o"?"fxok":"fxno");setTimeout(()=>d.classList.remove("fxok","fxno"),1200)}
@@ -701,6 +702,8 @@ function tableCanvas(){const n=N(),PL=P(),[t]=totals();const done=HANDS.map((x,h
 function podAv(x,n,cx,cy,r){const im=phImg(n);if(im&&im.complete&&im.naturalWidth){x.save();x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.closePath();x.clip();x.drawImage(im,cx-r,cy-r,r*2,r*2);x.restore();x.strokeStyle="#D9AD55";x.lineWidth=4;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();return}
   const id=AV[n];if(id){avDraw(x,id,cx,cy,r*1.9);return}
   x.fillStyle="rgba(255,255,255,.18)";x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();x.fillStyle="#fff";x.font="800 "+Math.round(r)+"px -apple-system,'Segoe UI',Roboto,sans-serif";x.textAlign="center";x.textBaseline="middle";x.fillText((n||"?").slice(0,1).toLocaleUpperCase("tr-TR"),cx,cy+2);x.textBaseline="alphabetic"}
+/* Oyun bitince kürsü bitiş panelinde de görünür (paylaşılan resimdeki çizimin aynısı) */
+function paintEndK(){const c=$("endK");if(!c)return;const on=isFin()&&played()>0;c.style.display=on?"block":"none";if(!on)return;try{const x=c.getContext("2d");x.clearRect(0,0,c.width,c.height);drawPodium(x,28,c.width,"-apple-system,'Segoe UI',Roboto,sans-serif",totals()[0])}catch(e){c.style.display="none"}}
 function drawPodium(x,y0,W,F,t){const team=isTeam();let items;
   if(team){const [A,B]=teamsOf();items=[[A,t[A[0]]+t[A[1]]],[B,t[B[0]]+t[B[1]]]]}else items=P().map(k=>[[k],t[k]]);
   items.sort((a,b)=>G.mode==="low"?a[1]-b[1]:b[1]-a[1]);const vals=items.map(i=>i[1]);items.forEach(i=>i.push(rk(vals,i[1])));
@@ -751,7 +754,7 @@ function labels(){try{paintAv()}catch(e){}const f=G.first||0;
       const arm=!on&&!used&&SVARM===h;sv.classList.toggle("arm",arm);sv.classList.toggle("arm2",arm&&SVN>=2);sv.textContent=on?"🔥 Sanvar ✓ (geri alınamaz)":used?"🔥 Sanvar ("+nm(who)+" kullandı)":arm?(SVN>=2?"🔥 Son onay: bir kez daha bas":"🔥 Emin misin? Tekrar bas"):"🔥 Sanvar";sv.setAttribute("aria-pressed",on?"true":"false");sv.hidden=noSv(h)}
     const jb=r.querySelector(".jk");if(jb){const j=isJk(h);jb.classList.toggle("on",j);jb.textContent=j?"🃏 Jokerle bitti ✓":"🃏 Jokerle bitti";jb.setAttribute("aria-pressed",j?"true":"false")}
     if(svh){const sOn=isSv(h),jOn=isJk(h),t=[];if(ZW&&ZW.h===h&&Date.now()<ZW.until)t.push("⚠ Söyleyenin kutusunda 0 yazılı, yani eli bitirmiş; \"Açamadı\" seçilemez. Açamadıysa önce kutusuna elinde kalanı yazın.");if(pt&&G.res&&G.res[h]==="c"&&byZero(h))t.push("⚠ Söyleyenin kutusu 0 ama \"Açamadı\" seçili; ikisi birlikte olamaz, birini düzeltin.");
-      if(sOn)t.push("Sanvar: söyleyen bitirirse ödül 2 kat ve diğerlerinin elindeki 2 kat sayılır; açamazsa ceza 2 kat ve kendi elindeki 2 kat sayılır.");
+      if(sOn)t.push("Sanvar: söyleyen bitirirse ödül 2 kat ve diğerlerinin elindeki 2 kat sayılır; açamazsa ceza 2 kat ve kendi elindeki 2 kat sayılır; açar ama bitiremezse normal puanlama: ödül de ceza da yok.");
       if(jOn)t.push(pt?"Jokerle bitti: herkesin elindeki 2 kat sayılır; söyleyen bitirdiyse ödül 2 kat, açamadıysa ceza 2 kat.":"Jokerle bitti: herkesin elinde kalan 2 kat sayılır.");
       if(sOn&&jOn)t.push("Sanvar + joker: söyleyen kendisi jokerle bitirdiyse ödül 4 kat ve diğerlerinin elindeki 4 kat sayılır; açamadıysa ceza 4 kat.");if(sOn||jOn)t.push("Kutulara elde kalanı olduğu gibi yazın; katları uygulama hesaplar.");svh.textContent=t.join(" ")}
     P().forEach(k=>paintMx(h,k))});
@@ -783,7 +786,7 @@ function calc(){requestAnimationFrame(()=>document.querySelectorAll(".c .mx").fo
   {const fin=isFin();$("endP").classList.toggle("off",!fin);try{updAdv()}catch(e){}$("endB").style.display=fin?"none":"";$("share").style.display=fin?"none":"";$("first").disabled=fin;$("first").style.visibility=fin?"hidden":"";$("pauseB").style.display=fin?"none":"";$("firstL").style.visibility=fin?"hidden":"";
    if(fin){let champ,lines;if(isTeam()){const [A,B]=teamsOf();const T=[[A,t[A[0]]+t[A[1]]],[B,t[B[0]]+t[B[1]]]].sort((a,b)=>G.mode==="low"?a[1]-b[1]:b[1]-a[1]);champ=nm(T[0][0][0])+" & "+nm(T[0][0][1]);lines=T.map(([P2,v],i)=>rk(T.map(x=>x[1]),v)+". "+nm(P2[0])+" & "+nm(P2[1])+": "+v.toLocaleString("tr-TR"))}
      else{champ=nm(order[0]);lines=order.map((k,i)=>rk(order.map(j=>t[j]),t[k])+". "+nmA(k)+": "+t[k].toLocaleString("tr-TR"))}
-     $("endC").textContent=winTxt();$("endS").innerHTML="";lines.forEach(l=>{const d=document.createElement("div");d.textContent=l;$("endS").append(d)})}}
+     $("endC").textContent=winTxt();$("endS").innerHTML="";lines.forEach(l=>{const d=document.createElement("div");d.textContent=l;$("endS").append(d)});paintEndK();setTimeout(paintEndK,500)}}
   const p=played();$("hand").textContent=isFin()?"Oyun bitti":p+"/"+TOT()+" el oynandı";
   const turn=turnOf();document.querySelectorAll(".p").forEach((d,k)=>d.classList.toggle("turn",k===turn));
   if(lastTurn!==null&&turn!==lastTurn&&turn>=0){const ti=document.querySelectorAll(".p")[turn].querySelector(".t i");ti.classList.remove("slide");void ti.offsetWidth;ti.classList.add("slide")}lastTurn=turn;
@@ -797,10 +800,10 @@ function calc(){requestAnimationFrame(()=>document.querySelectorAll(".c .mx").fo
     $("teams").innerHTML="";[[A,ta,la],[B,tb,lb]].forEach(([T,v,l])=>{const d=document.createElement("div");d.className=l?"lead":"";d.append(nm(T[0])+" & "+nm(T[1]));const b=document.createElement("b");b.textContent=v.toLocaleString("tr-TR");d.append(b);if(l){const r=document.createElement("span");r.textContent="★ Önde";d.append(r)}$("teams").append(d)});
     document.querySelectorAll(".p").forEach(d=>{d.classList.remove("lead");d.querySelector(".r").textContent=""})}
 }
-function change(){G.t=Date.now();try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}
+function change(){G.t=Date.now();dirty=true;try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}
   clearTimeout(timer);timer=setTimeout(save,600)}
-async function save(){if(!docRef)return;if(saving){pending=true;return}saving=true;
-  try{await docRef.set((()=>{const c=JSON.parse(JSON.stringify(G));delete c.ph;return c})());$("st").textContent="Kaydedildi"}catch(e){$("st").textContent="Şimdilik sadece bu telefonda kayıtlı"}
+async function save(){if(!docRef)return;if(saving){pending=true;return}saving=true;dirty=false;
+  try{await docRef.set((()=>{const c=JSON.parse(JSON.stringify(G));delete c.ph;return c})());$("st").textContent="Kaydedildi"}catch(e){dirty=true;$("st").textContent="Şimdilik sadece bu telefonda kayıtlı"}
   saving=false;if(pending){pending=false;save()}}
 
 let armed=null;
@@ -872,8 +875,8 @@ $("rosI").addEventListener("keydown",e=>{if(e.key==="Enter")$("rosA").click()});
 $("pauseB").addEventListener("click",()=>{const b=$("pauseB");if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent="Emin misin?";setTimeout(()=>{b.classList.remove("warn");b.textContent="⏸ Yarıda bırak"},3000);return}
   b.classList.remove("warn");b.textContent="⏸ Yarıda bırak";archive();const keep={hist:G.hist,roster:G.roster,pre1:G.pre1,names:G.names.slice(),mode:G.mode,n:G.n,team:G.team,pair:G.pair,sel:null};G=blank();Object.assign(G,keep);G.started=false;UL.clear();EX=null;VIEW=null;
   buildSetup();$("histL").classList.remove("off");renderHist();fill();change();window.scrollTo(0,0)});
-addEventListener("pagehide",()=>{try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}save()});
-document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}clearTimeout(timer);save()}});
+addEventListener("pagehide",()=>{try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}if(dirty)save()});
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="hidden"){try{localStorage.setItem(LS,JSON.stringify(G))}catch(e){}clearTimeout(timer);if(dirty)save()}});
 $("endB").addEventListener("click",()=>{const b=$("endB");if(!played()){b.textContent="Önce bir el bitirin";setTimeout(()=>b.textContent="🏁 Oyunu bitir",2500);return}
   const half=HANDS.some((x,h)=>!G.dt[h]&&G.s[h].some(v=>v!==""));if(!b.classList.contains("warn")){b.classList.add("warn");b.textContent=half?"Yarım el silinir, emin misin?":"Emin misin?";setTimeout(()=>{b.classList.remove("warn");b.textContent="🏁 Oyunu bitir"},3000);return}
   b.classList.remove("warn");b.textContent="🏁 Oyunu bitir";document.activeElement&&document.activeElement.blur&&document.activeElement.blur();
@@ -890,7 +893,7 @@ $("start").addEventListener("click",()=>{if(!(G.started&&VIEW==="setup")&&G.name
 if(G.started===undefined)G.started=G.s.some(r=>r.some(v=>v!==""))||G.x.some(a=>a.length);
 $("intro").addEventListener("click",()=>$("intro").classList.add("skip"));setTimeout(()=>{const i=$("intro");if(i)i.remove()},6400);
 {const inP=G.started&&(played()||G.s.some(r=>r.some(v=>v!=="")));if(inP&&!isFin()&&G.t&&Date.now()-G.t<3*3600e3){const i=$("intro");if(i)i.remove()}else if(inP)VIEW="setup";}
-const VER="202612211938";
+const VER="202612212048";
 (function(){try{if(!/github\.io$/.test(location.hostname))return;if(location.search)try{history.replaceState(null,"",location.pathname)}catch(e){}
   let shown=false;const RX=new RegExp('const VER'+'="([^"]+)"');
   async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?k="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(RX);if(m&&m[1]!==VER){shown=true;$("upd").classList.add("on")}}catch(e){}}
