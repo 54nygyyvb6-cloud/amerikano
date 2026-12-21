@@ -359,6 +359,7 @@ body.focus .h.sel .lbl{font-size:15px}
 <li><b>Joker</b>, eli bitiren son kart olmadıkça yere <b>atılamaz</b>.</li>
 <li>Atılamayacak bir kartı atan uyarılır ve kartı <b>geri alır</b>; ceza yazılmaz. Sonraki oyuncu o kartı alıp işleyemez. Kimse fark etmezse oyun devam eder.</li></ul>
 <h3>İŞLEME</h3><ul>
+<li><b>Elini ilk açtığın sırada</b> başka oyuncuların yere açtıklarına işleyemezsin; onlara <b>bir sonraki sırandan itibaren</b> işleyebilirsin. (Bitiş'te zaten böyle bir durum olmaz.)</li>
 <li>Açtıktan sonra kartlarını yalnızca kendi önündekilere değil, <b>başka oyuncuların önünde açılmış</b> kartlara da işleyebilirsin. Örnek: bir serinin sıradaki kartı ya da üçlü kütün dördüncüsü.</li>
 <li>İşlemeyi unuttuğun kartı, senden sonraki oyuncu ıskartasını yere atana kadar işleyebilirsin.</li>
 <li>Eli bitirmek için <b>son kartı yere atmak zorunludur</b>; bütün kartları işleyerek el bitirilemez. Eli bitiren bu son kart <b>joker</b> de olabilir, <b>işlenebilecek bir kart</b> da; ıskarta yasağı ona uygulanmaz.</li></ul>
@@ -928,7 +929,7 @@ $("start").addEventListener("click",()=>{if(!(G.started&&VIEW==="setup")&&G.name
 if(G.started===undefined)G.started=G.s.some(r=>r.some(v=>v!==""))||G.x.some(a=>a.length);
 $("intro").addEventListener("click",()=>$("intro").classList.add("skip"));setTimeout(()=>{const i=$("intro");if(i)i.remove()},6400);
 {const inP=G.started&&(played()||G.s.some(r=>r.some(v=>v!=="")));if(inP&&!isFin()&&G.t&&Date.now()-G.t<3*3600e3){const i=$("intro");if(i)i.remove()}else if(inP)VIEW="setup";}
-const VER="202612212212";
+const VER="202612220010";
 (function(){try{if(!/github\.io$/.test(location.hostname))return;if(location.search)try{history.replaceState(null,"",location.pathname)}catch(e){}
   let shown=false;const RX=new RegExp('const VER'+'="([^"]+)"');
   async function chk(){if(shown)return;try{const r=await fetch(location.pathname+"?k="+Date.now(),{cache:"no-store"});if(!r.ok)return;const m=(await r.text()).match(RX);if(m&&m[1]!==VER){shown=true;$("upd").classList.add("on")}}catch(e){}}
